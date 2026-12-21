@@ -76,10 +76,11 @@ public class DateLapseTest {
     }
 
     @Test
-    public void testThisIsAfterNow() {
-        DateLapse dateLapse2=new DateLapse(this.from.plusDays(365), this.to.plusDays(365));
-        assertFalse(this.dateLapse.nowIsBeforeThis());
-        assertTrue(dateLapse2.nowIsBeforeThis());
+    public void testNowIsBeforeThis() {
+        DateLapse pasado=new DateLapse(LocalDate.now().minusDays(10), LocalDate.now().minusDays(1));
+        DateLapse futuro=new DateLapse(LocalDate.now().plusDays(1), LocalDate.now().plusDays(10));
+        assertFalse(pasado.nowIsBeforeThis());
+        assertTrue(futuro.nowIsBeforeThis());
     }
 
 }
